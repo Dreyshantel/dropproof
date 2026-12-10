@@ -46,7 +46,23 @@ $ gno test -v ./dropproof
 ok      ./dropproof
 ```
 
-Testnet smoke test: not run yet (needs funded keys on Onyx).
+Local chain run, 2026-12-10, `gnodev` built from v1.8.1, using the real
+scripts (`scripts/deploy.sh` then `scripts/smoke.sh`):
+
+| Step | Gas used | Tx cost (ugnot) |
+| --- | --- | --- |
+| Deploy realm (`addpkg`) | 62,697,245 | 19,234,900 incl. 9,234,900 storage fee (fee bid since lowered) |
+| `CreateProject` | 8,848,903 | 3,349,300 |
+| `AcceptProject` | 6,089,870 | 2,197,700 |
+| `FundMilestone` with `send` | 7,521,771 | 2,210,600 |
+| `SubmitDeliverable` | 8,944,692 | 2,419,800 |
+| `Approve` | 8,170,890 | 2,379,800 |
+
+The local file's SHA-256 matched the hash read back from the chain, the
+milestone ended `released`, and the project JSON read over raw JSON-RPC
+`abci_query` (the same request the browser makes) parsed correctly.
+
+Onyx testnet run: pending (needs the deployer key funded).
 
 ## Known limitations
 

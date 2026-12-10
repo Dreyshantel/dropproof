@@ -55,10 +55,15 @@ cd realm && gno test -v ./dropproof
 ## Deploy to Onyx testnet
 
 ```sh
-gnokey add dp-deployer            # once; fund it at https://faucet.gno.land
+./scripts/newkey.sh dp-deployer   # once; fund the printed address at https://faucet.gno.land
 ./scripts/deploy.sh dp-deployer   # prints the realm path
 ./scripts/smoke.sh gno.land/r/<address>/dropproof dp-client dp-freelancer
 ```
+
+The scripts keep keys in their own keystore, `~/.gnokey-dropproof`
+(override with `GNOKEY_HOME`), ask for passwords with a hidden prompt, and
+work in Git Bash and MSYS2 on Windows. A deploy costs about 15 GNOT on
+testnet, most of it the one-time storage fee for the realm's code.
 
 ## License
 

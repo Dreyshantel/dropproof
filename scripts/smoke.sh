@@ -6,8 +6,8 @@
 #
 # Both keys need testnet GNOT (faucet.gno.land). The client key pays
 # 1 GNOT into escrow, which the freelancer key receives at the end.
-# Every step is a real transaction; nothing is simulated. Each gnokey call
-# asks for that key's password.
+# Every step is a real transaction; nothing is simulated. The script asks
+# for a key's password when it switches to that key.
 set -euo pipefail
 
 PKG="${1:?usage: smoke.sh <realm-path> <client-key> <freelancer-key> [file]}"
@@ -20,9 +20,8 @@ GAS_FEE="${GAS_FEE:-2000000ugnot}"
 GAS_WANTED="${GAS_WANTED:-50000000}"
 AMOUNT=1000000 # 1 GNOT
 
-addr_of() {
-  gnokey list ${GNOKEY_HOME:+-home "$GNOKEY_HOME"} | awk -v k="$1" '$2==k {for(i=1;i<=NF;i++) if ($i=="addr:") {print $(i+1)}}'
-}
+source "$(dirname "$0")/common.sh"
+addr_of() { key_addr "$1"; }
 
 call() { # call <key> <func> [--send amount] args...
   local key="$1" fn="$2"; shift 2
@@ -31,14 +30,13 @@ call() { # call <key> <func> [--send amount] args...
   local args=()
   for a in "$@"; do args+=(-args "$a"); done
   echo "--- $fn (as $key)"
-  gnokey maketx call -pkgpath "$PKG" -func "$fn" "${args[@]}" "${send[@]}" \
+  with_password "$key" maketx call -pkgpath "$PKG" -func "$fn" "${args[@]}" "${send[@]}" \
     -gas-fee "$GAS_FEE" -gas-wanted "$GAS_WANTED" \
-    -chainid "$CHAIN_ID" -remote "$REMOTE" -broadcast \
-    ${GNOKEY_HOME:+-home "$GNOKEY_HOME"} "$key"
+    -chainid "$CHAIN_ID" -remote "$REMOTE" -broadcast
 }
 
 qeval() {
-  gnokey query vm/qeval -remote "$REMOTE" -data "$PKG.$1" </dev/null
+  gk query vm/qeval -remote "$REMOTE" -data "$PKG.$1" </dev/null
 }
 
 FREELANCER="$(addr_of "$FREELANCER_KEY")"
