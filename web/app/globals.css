@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-canvas: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-ink: #15171a;
+  --color-ink-soft: #3d4148;
+  --color-muted: #6b7078;
+  --color-line: #e4e4e0;
+  --color-line-strong: #cfcfca;
+
+  --color-brand: #0e6b5c;
+  --color-brand-strong: #0a5649;
+  --color-brand-soft: #e6f2ef;
+
+  --color-good: #17804a;
+  --color-good-soft: #e8f5ed;
+  --color-warn: #a35f00;
+  --color-warn-soft: #fbf1e1;
+  --color-bad: #b42318;
+  --color-bad-soft: #fcebe9;
+  --color-info: #2655b8;
+  --color-info-soft: #eaf0fb;
+
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgb(16 18 20 / 0.04), 0 1px 1px rgb(16 18 20 / 0.03);
+  --shadow-pop: 0 8px 28px rgb(16 18 20 / 0.12);
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--color-brand-soft);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: normal;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-in {
+  animation: fade-up 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation: none;
+  }
+}
