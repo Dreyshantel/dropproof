@@ -12,9 +12,14 @@ when.
 A matching hash proves the file is the one that was delivered. It does not
 prove the work is good, and DropProof never pretends otherwise.
 
-> Status (10 Dec 2026): the realm is written and tested. Testnet deployment
-> and the web app are in progress. This README will list the live realm
-> address and app URL once they are verified.
+## Live on Onyx testnet
+
+| | |
+| --- | --- |
+| Chain | `onyx-1` (gno.land testnet) |
+| Realm | [`gno.land/r/g19wzjfk7e7xm8sl5k4qrtsv2hhzfljmu9jyukrr/dropproof`](https://onyx.testnets.gno.land/r/g19wzjfk7e7xm8sl5k4qrtsv2hhzfljmu9jyukrr/dropproof) |
+| Deployed | 11 Dec 2026, block 1780533 |
+| Web app | runs locally for now (see below); hosted URL to follow |
 
 ## How it works
 
@@ -37,12 +42,31 @@ sides accept or by the arbiter both agreed to.
 
 | Path | What |
 | --- | --- |
+| `web/` | Next.js web app: dashboard, milestone actions, file verification |
 | `realm/dropproof/` | The Gno realm (escrow, state, JSON reads, gnoweb pages) and its tests |
 | `scripts/deploy.sh` | Deploys the realm to Onyx under your address namespace |
 | `scripts/smoke.sh` | Runs one real journey on testnet with two keys |
 | `spike/adena-check.html` | Checks Adena, GNOT-carrying calls and browser RPC reads |
 | `docs/realm-design.md` | State model, functions, payment handling, security |
+| `docs/architecture.md` | How the realm, wallet, RPC and browser fit together |
+| `docs/deployment.md` | Deploying the realm and running or hosting the web app |
 | `docs/testing.md` | Test strategy, cases and results |
+
+## Run the web app
+
+You need Node.js 20 or newer and the [Adena](https://adena.app) browser
+extension with an account on the Onyx testnet (`onyx-1`).
+
+```sh
+cd web
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. The app talks to the live realm above by default;
+copy `web/.env.example` to `web/.env.local` to point it somewhere else.
+Reading projects and verifying files needs no wallet. Creating, funding,
+submitting and approving are signed in Adena and cost a small network fee.
 
 ## Run the tests
 

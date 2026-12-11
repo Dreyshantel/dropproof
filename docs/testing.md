@@ -14,8 +14,10 @@
 3. **Testnet smoke test** (`scripts/smoke.sh`): one real journey on Onyx with
    two funded keys: create, accept, fund, submit, compare the on-chain hash
    with a local file, approve.
-4. **Manual end-to-end** through the web app with two Adena accounts
-   (added when the frontend lands).
+4. **Web app checks**: `npm run build` (type check and production build),
+   and every page driven in a headless browser against a local chain seeded
+   with projects in each state, on desktop and phone widths.
+5. **Manual end-to-end** through the web app with two Adena accounts on Onyx.
 
 ## Test cases
 
@@ -62,7 +64,10 @@ The local file's SHA-256 matched the hash read back from the chain, the
 milestone ended `released`, and the project JSON read over raw JSON-RPC
 `abci_query` (the same request the browser makes) parsed correctly.
 
-Onyx testnet run: pending (needs the deployer key funded).
+Onyx testnet: realm deployed 2026-12-11 at block 1780533 with
+`scripts/deploy.sh`; the package reached status `live` and its gnoweb page
+renders. The two-account smoke test and the web app journey on Onyx are
+still to run.
 
 ## Known limitations
 
