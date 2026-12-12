@@ -2,7 +2,7 @@
 
 import { Search } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { AppShell, PageHeader } from "@/components/app-shell";
 import { FileDrop, type HashedFile } from "@/components/file-drop";
 import { VerifyResult } from "@/components/verify-result";
@@ -33,6 +33,15 @@ function Verify() {
   const [loading, setLoading] = useState(false);
   const [pick, setPick] = useState<{ m: number; s: number } | null>(null);
   const [file, setFile] = useState<HashedFile | null>(null);
+  const autoLoaded = useRef(false);
+
+  // A link like /verify?project=3 looks the project up straight away.
+  useEffect(() => {
+    if (autoLoaded.current || !params.get("project")) return;
+    autoLoaded.current = true;
+    void load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function load(e?: React.FormEvent) {
     e?.preventDefault();
